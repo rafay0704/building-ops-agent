@@ -1,0 +1,14 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ops
+      POSTGRES_PASSWORD: ops # local demo only
+      POSTGRES_DB: ops
+    ports: ["127.0.0.1:5544:5432"]
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ops -h 127.0.0.1"]
+      interval: 2s
+      retries: 30
